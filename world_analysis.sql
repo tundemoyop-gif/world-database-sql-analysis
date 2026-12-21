@@ -181,3 +181,30 @@ WHERE surface_area > 0
   AND population IS NOT NULL
 ORDER BY population_density ASC;
 
+
+-- Question 18: Cities with high GDP per capita
+-- Data limitation: City-level GDP is not available in this dataset.
+-- Alternative analysis: Identify countries with above-average
+-- GNP per capita using the country-level data available.
+-- GNP is recorded in millions in the World sample dataset.
+-- This is a proxy analysis, not a city-level GDP calculation.
+
+WITH country_gnp AS (
+    SELECT
+        name AS country,
+        ROUND(
+            (gnp * 1000000) / NULLIF(population, 0),
+            2
+        ) AS gnp_per_capita
+    FROM public.countries
+    WHERE gnp IS NOT NULL
+      AND population > 0
+)
+SELECT country, gnp_per_capita
+FROM country_gnp
+WHERE gnp_per_capita > (
+    SELECT AVG(gnp_per_capita)
+    FROM country_gnp
+)
+ORDER BY gnp_per_capita DESC;
+
