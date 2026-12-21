@@ -14,3 +14,11 @@ FROM public.countries
 WHERE life_expectancy IS NOT NULL
 ORDER BY life_expectancy DESC
 LIMIT 1;
+
+-- Question 3: Find cities containing 'New'
+-- Using ILIKE for a case-insensitive search
+
+SELECT name, country_code, population
+FROM public.cities
+WHERE name ILIKE '%New%'
+ORDER BY name ASC;
