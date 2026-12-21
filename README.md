@@ -103,3 +103,10 @@ I also learnt the importance of checking whether a query produces meaningful and
 Aspiring Data Analyst with over 10 years of experience in health and social care, including management, performance monitoring, reporting and service improvement.
 
 I am developing practical skills in SQL, Excel, Power BI and Tableau, with a particular interest in healthcare analytics, data quality and evidence-based decision-making.
+
+## Sample SQL Results
+
+### Question 2: Country with the Highest Life Expectancy
+
+The query identified Andorra as having the highest recorded life expectancy in the dataset, at 83.5 years.
+
