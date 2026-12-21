@@ -22,3 +22,12 @@ SELECT name, country_code, population
 FROM public.cities
 WHERE name ILIKE '%New%'
 ORDER BY name ASC;
+
+
+-- Question 4: Display the 10 most populous cities
+-- Sort cities by population from highest to lowest
+
+SELECT name, country_code, population
+FROM public.cities
+ORDER BY population DESC
+LIMIT 10;
