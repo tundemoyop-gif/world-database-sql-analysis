@@ -208,3 +208,18 @@ WHERE gnp_per_capita > (
 )
 ORDER BY gnp_per_capita DESC;
 
+
+-- Question 19: Display cities ranked 31st to 40th by population
+-- Sort cities from highest to lowest population
+-- Skip the first 30 records and return the next 10
+
+SELECT
+    name,
+    country_code,
+    population
+FROM public.cities
+WHERE population IS NOT NULL
+ORDER BY population DESC, name ASC, country_code ASC, id ASC
+LIMIT 10
+OFFSET 30;
+
