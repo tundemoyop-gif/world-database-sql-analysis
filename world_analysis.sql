@@ -31,3 +31,11 @@ SELECT name, country_code, population
 FROM public.cities
 ORDER BY population DESC
 LIMIT 10;
+
+-- Question 5: Cities with a population greater than 2 million
+-- Filter cities and sort by population from highest to lowest
+
+SELECT name, country_code, population
+FROM public.cities
+WHERE population > 2000000
+ORDER BY population DESC;
