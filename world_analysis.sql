@@ -92,3 +92,12 @@ WHERE population IS NOT NULL
 ORDER BY population ASC
 LIMIT 1;
 
+
+-- Question 12: Identify the country with the largest population
+-- Sort countries from highest to lowest population
+
+SELECT name, continent, population
+FROM public.countries
+WHERE population IS NOT NULL
+ORDER BY population DESC
+LIMIT 1;
