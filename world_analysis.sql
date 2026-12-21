@@ -62,3 +62,13 @@ ORDER BY population DESC;
 SELECT name, country_code, population
 FROM public.cities
 ORDER BY name ASC;
+
+
+-- Question 9: Identify the most populated city
+-- Find the city with the highest population in the database
+
+SELECT name, country_code, population
+FROM public.cities
+WHERE population IS NOT NULL
+ORDER BY population DESC
+LIMIT 1;
