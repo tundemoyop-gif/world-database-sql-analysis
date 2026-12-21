@@ -54,3 +54,11 @@ SELECT name, country_code, population
 FROM public.cities
 WHERE population BETWEEN 500000 AND 1000000
 ORDER BY population DESC;
+
+
+-- Question 8: Display cities sorted by name in ascending order
+-- Arrange city names alphabetically from A to Z
+
+SELECT name, country_code, population
+FROM public.cities
+ORDER BY name ASC;
