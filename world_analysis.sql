@@ -115,3 +115,20 @@ FROM public.countries AS co
 INNER JOIN public.cities AS ci
     ON co.capital = ci.id
 WHERE co.name = 'Spain';
+
+
+
+-- Question 14: Identify cities located in Europe
+-- Join cities and countries using their country codes
+-- Filter the results to European countries
+
+SELECT
+    ci.name AS city,
+    co.name AS country,
+    co.continent,
+    ci.population
+FROM public.cities AS ci
+INNER JOIN public.countries AS co
+    ON ci.country_code = co.code
+WHERE co.continent = 'Europe'
+ORDER BY ci.name ASC;
