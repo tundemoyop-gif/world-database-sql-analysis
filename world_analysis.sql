@@ -39,3 +39,12 @@ SELECT name, country_code, population
 FROM public.cities
 WHERE population > 2000000
 ORDER BY population DESC;
+
+
+-- Question 6: Find cities beginning with 'Be'
+-- Use LIKE to search for city names starting with Be
+
+SELECT name, country_code, population
+FROM public.cities
+WHERE name LIKE 'Be%'
+ORDER BY name ASC;
