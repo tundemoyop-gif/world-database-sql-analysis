@@ -72,3 +72,13 @@ FROM public.cities
 WHERE population IS NOT NULL
 ORDER BY population DESC
 LIMIT 1;
+
+
+-- Question 10: City name frequency analysis
+-- Count how many times each city name appears in the database
+-- Display unique city names alphabetically
+
+SELECT name, COUNT(*) AS occurrences
+FROM public.cities
+GROUP BY name
+ORDER BY name ASC;
