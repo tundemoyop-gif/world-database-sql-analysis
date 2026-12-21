@@ -146,3 +146,20 @@ INNER JOIN public.countries AS co
     ON ci.country_code = co.code
 GROUP BY co.code, co.name
 ORDER BY average_population DESC;
+
+
+-- Question 16: Compare capital city populations
+-- Join countries and cities using the capital city ID
+-- IMPORTANT: City IDs must match the original World database IDs
+-- Verify this relationship before relying on the results
+
+SELECT
+    co.name AS country,
+    ci.name AS capital_city,
+    ci.population AS capital_population
+FROM public.countries AS co
+INNER JOIN public.cities AS ci
+    ON co.capital = ci.id
+WHERE ci.population IS NOT NULL
+ORDER BY ci.population DESC;
+
