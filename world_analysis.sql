@@ -132,3 +132,17 @@ INNER JOIN public.countries AS co
     ON ci.country_code = co.code
 WHERE co.continent = 'Europe'
 ORDER BY ci.name ASC;
+
+
+-- Question 15: Calculate the average city population by country
+-- Join cities and countries using their country codes
+-- Group cities by country and calculate the average population
+
+SELECT
+    co.name AS country,
+    ROUND(AVG(ci.population), 2) AS average_population
+FROM public.cities AS ci
+INNER JOIN public.countries AS co
+    ON ci.country_code = co.code
+GROUP BY co.code, co.name
+ORDER BY average_population DESC;
