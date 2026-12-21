@@ -82,3 +82,13 @@ SELECT name, COUNT(*) AS occurrences
 FROM public.cities
 GROUP BY name
 ORDER BY name ASC;
+
+-- Question 11: Identify the city with the lowest population
+-- Sort cities from the smallest to the largest population
+
+SELECT name, country_code, population
+FROM public.cities
+WHERE population IS NOT NULL
+ORDER BY population ASC
+LIMIT 1;
+
