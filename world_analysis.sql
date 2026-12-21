@@ -163,3 +163,21 @@ INNER JOIN public.cities AS ci
 WHERE ci.population IS NOT NULL
 ORDER BY ci.population DESC;
 
+
+-- Question 17: Identify countries with low population density
+-- Calculate population per square kilometre
+-- Sort countries from lowest to highest population density
+
+SELECT
+    name AS country,
+    population,
+    surface_area,
+    ROUND(
+        population::NUMERIC / NULLIF(surface_area, 0),
+        2
+    ) AS population_density
+FROM public.countries
+WHERE surface_area > 0
+  AND population IS NOT NULL
+ORDER BY population_density ASC;
+
