@@ -48,3 +48,9 @@ SELECT name, country_code, population
 FROM public.cities
 WHERE name LIKE 'Be%'
 ORDER BY name ASC;
+
+
+SELECT name, country_code, population
+FROM public.cities
+WHERE population BETWEEN 500000 AND 1000000
+ORDER BY population DESC;
