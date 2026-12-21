@@ -101,3 +101,17 @@ FROM public.countries
 WHERE population IS NOT NULL
 ORDER BY population DESC
 LIMIT 1;
+
+
+-- Question 13: Identify the capital of Spain
+-- Demonstrate a JOIN between countries and cities
+-- Note: Capital IDs must match the original city IDs
+-- for this JOIN to produce a reliable result.
+
+SELECT
+    co.name AS country,
+    ci.name AS capital_city
+FROM public.countries AS co
+INNER JOIN public.cities AS ci
+    ON co.capital = ci.id
+WHERE co.name = 'Spain';
